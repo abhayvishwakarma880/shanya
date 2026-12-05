@@ -13,7 +13,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/img/favicon.png" />
+    
+    <!-- ✅ Fix 1: Favicon ka path /admin/ base ke hisaab se set kiya, type ko image/png kiya -->
+    <link rel="icon" type="image/png" href="/admin/img/favicon.png" />
+    
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Shanya Scans Dashboard</title>
     <link
@@ -27,14 +30,23 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-    <script defer data-site="YOUR_DOMAIN_HERE" src="https://api.nepcha.com/js/nepcha-analytics.js"></script>
     
-    <!-- Nepcha Analytics (nepcha.com) -->
-    <!-- Nepcha is a easy-to-use web analytics. No cookies and fully compliant with GDPR, CCPA and PECR. -->
+    <!-- Nepcha Analytics (nepcha.com) - Duplicate hata diya -->
     <script defer data-site="YOUR_DOMAIN_HERE" src="https://api.nepcha.com/js/nepcha-analytics.js"></script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+
+    <!-- ✅ Fix 2: Render platform bug ka workaround (MIME type text/plain error) -->
+    <!-- Ye script URL ko /admin/index.html par rewrite karta hai taaki CSS sahi MIME type ke saath load ho -->
+    <script>
+      if (
+        location.hostname === "admin-shanya.onrender.com" &&
+        location.pathname !== "/admin/index.html"
+      ) {
+        history.replaceState({}, "", "/admin/index.html");
+      }
+    </script>
   </body>
 </html>
