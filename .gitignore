@@ -1,0 +1,6 @@
+Frontend/node_modules
+Backend/node_modules
+Daseboard/node_modules
+AdminPanel/node_modules
+Backend/**/serviceAccountKey.json
+**/serviceAccountKey.json
