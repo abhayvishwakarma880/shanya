@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/admin/",  // Yahan /admin/ likhein, / nahi
+  base: "/", // <-- Yahan /admin/ ki jagah / kar do
   resolve: {
     alias: [{ find: "@", replacement: "/src" }],
   },
