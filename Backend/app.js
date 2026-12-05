@@ -72,7 +72,9 @@ app.use(
 		"https://shanya-dashboard.netlify.app",
 		"https://www.shanya-dashboard.netlify.app",
     "https://shanya.onrender.com/",
-    "https://shanya.onrender.com"
+    "https://shanya.onrender.com",
+    "https://admin-shanya.onrender.com/",
+    "https://admin-shanya.onrender.com/"
     ],
     credentials: true,
   })
