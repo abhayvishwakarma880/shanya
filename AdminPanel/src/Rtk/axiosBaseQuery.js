@@ -3,7 +3,8 @@ import axios from "axios";
 
 export const axiosInstance = axios.create({
   // baseURL: "https://db.shanyascans.com/api/v1",
-  baseURL: "http://localhost:5001/api/v1",
+  // baseURL: "http://localhost:5001/api/v1",
+  baseURL: "https://backend-shanya.onrender.com/api/v1",
   headers: { "Content-Type": "application/json" },
   withCredentials: true,
 });
