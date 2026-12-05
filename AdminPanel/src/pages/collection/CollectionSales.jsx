@@ -1,5 +1,5 @@
 import React from 'react'
-import TableComponent from '../helper/tableComponent';
+import TableComponent from '../helper/TableComponent';
 import { FaEdit, FaEye, FaTrash, FaPlus, FaList } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import { useGetCollectionSalesQuery, useSalesManDeleteMutation } from '@/Rtk/collectionApi';
