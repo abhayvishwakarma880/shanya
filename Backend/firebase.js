@@ -1,26 +1,20 @@
-// // firebase.js
-// import admin from "firebase-admin";
-// import serviceAccount from "./serviceAccountKey.json" assert   { type: "json" };
-
-
-
-// admin.initializeApp({
-//   credential: admin.credential.cert(serviceAccount),
-// });
-
-// export default admin;
-
-
-
 import fs from "fs";
-
 import admin from "firebase-admin";
 
-// JSON file read karo
-const serviceAccount = JSON.parse(fs.readFileSync("./serviceAccountKey.json", "utf-8"));
+const renderSecretPath = "/etc/secrets/serviceAccountKey.json";
 
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount),
-});
+const serviceAccountPath = fs.existsSync(renderSecretPath)
+  ? renderSecretPath
+  : new URL("./serviceAccountKey.json", import.meta.url);
+
+const serviceAccount = JSON.parse(
+  fs.readFileSync(serviceAccountPath, "utf-8")
+);
+
+if (!admin.apps.length) {
+  admin.initializeApp({
+    credential: admin.credential.cert(serviceAccount),
+  });
+}
 
 export default admin;
